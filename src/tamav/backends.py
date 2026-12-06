@@ -1,0 +1,16 @@
+"""Adapter interface for translation, synthesis, and visual evidence."""
+
+from typing import Iterable, Protocol
+
+from .contracts import Fact, Request, Review, Speech, Unit
+from .visibility import VisibleSpeaker
+
+
+class Backend(Protocol):
+    """Supply model outputs and measured observations to the scheduler."""
+
+    def ground(self, unit: Unit, planning_context: str, target_language: str) -> Iterable[Fact]: ...
+    def translate(self, request: Request) -> Iterable[str]: ...
+    def review(self, request: Request, text: str, key: str) -> Review: ...
+    def synthesize(self, unit: Unit, language: str, text: str, key: str, rate_cap: float) -> Speech: ...
+    def visibility(self, unit: Unit) -> Iterable[VisibleSpeaker]: ...

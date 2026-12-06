@@ -3,9 +3,9 @@ requires = ["setuptools>=64"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "tamav-core"
+name = "tamav"
 version = "0.1.0"
-description = "Backbone-agnostic orchestration core for temporally aligned audiovisual translation"
+description = "Multi-agent framework for temporally aligned audiovisual translation"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
@@ -16,6 +16,10 @@ training = ["torch"]
 
 [project.scripts]
 tamav-replay = "tamav.replay:main"
+
+[project.urls]
+Repository = "https://github.com/TechnoloArtist/TAMAV"
+Issues = "https://github.com/TechnoloArtist/TAMAV/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

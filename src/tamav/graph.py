@@ -1,23 +1,13 @@
-"""Core agent scheduler; waveform, face analysis, and rendering backends are external."""
+"""Agent scheduler for planning, candidate evaluation, and repair."""
 
 from dataclasses import asdict, dataclass, replace
 from itertools import islice
-from typing import Iterable, Protocol
 
 from . import memory, planning, search
+from .backends import Backend
 from .contracts import (Fact, Request, Review, SPEED_CAP, Speech, Unit, audio_issues, candidate_digest,
                         digest, finite, ground, non_regression, text_issues)
 from .visibility import VisibleSpeaker, authorize
-
-
-class Backend(Protocol):
-    """Adapters provide measured observations, not implicit scores or defaults."""
-
-    def ground(self, unit: Unit, planning_context: str, target_language: str) -> Iterable[Fact]: ...
-    def translate(self, request: Request) -> Iterable[str]: ...
-    def review(self, request: Request, text: str, key: str) -> Review: ...
-    def synthesize(self, unit: Unit, language: str, text: str, key: str, rate_cap: float) -> Speech: ...
-    def visibility(self, unit: Unit) -> Iterable[VisibleSpeaker]: ...
 
 
 @dataclass(frozen=True)

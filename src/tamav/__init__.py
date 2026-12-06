@@ -1,4 +1,4 @@
-"""TAMAV research core: temporal planning, evidence gates, and repair routing."""
+"""TAMAV: temporal planning, evidence gates, and repair routing."""
 
 from .graph import Backend, Config, run
 from .planning import plan

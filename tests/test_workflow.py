@@ -10,7 +10,7 @@ from tamav.training import relative_advantages
 from tamav.visibility import VisibleSpeaker
 
 
-class CoreTests(unittest.TestCase):
+class WorkflowTests(unittest.TestCase):
     def replay(self, adapter=None, **kwargs):
         return run(fixture(), [.8], 'zh', adapter or TranscriptReplay(), source_family='demo', **kwargs)
 
